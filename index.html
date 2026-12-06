@@ -19,7 +19,8 @@
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
   --serif:"Newsreader",Georgia,serif;
   --display:"Anton",Impact,sans-serif;
-  --lado:260px;
+  --lado:0px;
+  --r:18px; --r-chico:12px;
 }
 [data-theme="oscuro"]{
   --fondo:#141417; --sup:#1C1C20; --sup-2:#232328; --borde:#3A3A41; --texto:#EDEAE3; --suave:#A9A49B;
@@ -46,12 +47,12 @@ a{color:inherit}
 svg{flex:none}
 
 /* ── Cajas duras con sombra corrida ──────────────────────────────── */
-.caja{background:var(--sup);border:2px solid var(--borde);box-shadow:6px 6px 0 var(--sombra)}
+.caja{background:var(--sup);border:2px solid var(--borde);border-radius:var(--r);box-shadow:6px 6px 0 var(--sombra)}
 .tag{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
-  background:var(--bordo);color:var(--marfil);padding:9px 12px;border:2px solid var(--bordo)}
+  background:var(--bordo);color:var(--marfil);padding:9px 14px;border:2px solid var(--bordo);border-radius:999px}
 .tag--borde{background:transparent;color:var(--acento);border-color:var(--borde)}
 .indice{font:600 13px var(--mono);color:var(--acento);letter-spacing:.06em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;
   font:700 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;
   border:2px solid var(--oro);background:var(--oro);color:#141417;box-shadow:4px 4px 0 var(--bordo);
   transition:transform .15s,box-shadow .15s,background .2s,color .2s}
@@ -84,24 +85,10 @@ svg{flex:none}
 @keyframes sube{from{transform:translateY(105%)}to{transform:none}}
 @keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* ── Barra lateral ───────────────────────────────────────────────── */
-.lado{position:fixed;top:0;bottom:0;left:0;width:var(--lado);z-index:20;display:flex;flex-direction:column;gap:18px;padding:20px 16px;
-  border-right:2px solid var(--borde);background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(8px)}
-.quien{display:flex;gap:12px;align-items:center;text-decoration:none;padding-bottom:16px;border-bottom:2px solid var(--borde)}
-.mm{width:42px;height:42px;display:grid;place-items:center;background:var(--bordo);color:var(--marfil);font:400 20px var(--display);border:2px solid var(--oro);flex:none}
-.quien b{display:block;font:700 13px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.04em}
-.quien small{display:block;font:600 11px/1.3 var(--mono);color:var(--acento);text-transform:uppercase;letter-spacing:.05em}
-.menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.menu a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;text-decoration:none;border:2px solid var(--borde);
-  font:700 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);background:var(--sup);transition:transform .15s,border-color .2s,color .2s,background .2s}
-.menu a:hover{transform:translateX(3px);color:var(--texto);border-color:var(--texto)}
-.menu a.activo{background:var(--oro);border-color:var(--oro);color:#141417}
-.menu svg{width:18px;height:18px}
-.lado > .btn{margin-top:auto;width:100%}
 
-.controles{position:fixed;top:16px;right:20px;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--sup);border:2px solid var(--borde)}
+.controles{position:fixed;top:16px;right:20px;z-index:30;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;background:var(--sup);border:2px solid var(--borde);border-radius:999px}
 .controles span{font:700 11px var(--mono);letter-spacing:.12em;color:var(--suave);margin:0 6px}
-.ctl{width:44px;height:44px;display:grid;place-items:center;background:transparent;color:var(--acento);border:2px solid var(--acento);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.ctl{width:44px;height:44px;display:grid;place-items:center;background:transparent;color:var(--acento);border:2px solid var(--acento);border-radius:50%;cursor:pointer;transition:background .2s,color .2s,transform .15s}
 .ctl:hover{transform:translateY(-2px)}
 .ctl[aria-pressed="true"]{background:var(--acento);color:var(--fondo)}
 .ctl svg{width:18px;height:18px}
@@ -109,7 +96,7 @@ svg{flex:none}
 main{position:relative;z-index:1;margin-left:var(--lado);padding:0 clamp(20px,5vw,72px)}
 main > section{max-width:1080px;margin:0 auto;padding:110px 0 70px}
 .cab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
-h2{font:400 clamp(2.2rem,4.6vw,3.6rem)/1 var(--display);text-transform:uppercase;margin:0 0 14px}
+h2{font:400 clamp(2.2rem,4.6vw,3.6rem)/1.08 var(--display);text-transform:uppercase;margin:0 0 14px}
 h3{font:700 15px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;margin:0}
 .bajada{color:var(--suave);max-width:56ch;margin:0 0 28px}
 
@@ -119,7 +106,7 @@ h3{font:700 15px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;m
 .hero__titulo h1{font:400 clamp(2.8rem,6.6vw,5.6rem)/.95 var(--display);text-transform:uppercase;margin:16px 0}
 .hero__titulo h1 em{font-style:normal;color:var(--acento)}
 .hero__titulo p{color:var(--suave);max-width:60ch;margin:0}
-.terminal{background:#0E0E11;border:2px solid var(--borde);box-shadow:6px 6px 0 var(--sombra);color:#E9E5DC}
+.terminal{background:#0E0E11;border:2px solid var(--borde);border-radius:var(--r);overflow:hidden;box-shadow:6px 6px 0 var(--sombra);color:#E9E5DC}
 .barra{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid #2C2C33;font:600 12px var(--mono);color:#9C978E}
 .barra i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .barra i:nth-child(1){background:#E0605E}.barra i:nth-child(2){background:#E3B341}.barra i:nth-child(3){background:#5FBF6A}
@@ -138,7 +125,7 @@ h3{font:700 15px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;m
 .grupo{margin-bottom:26px}
 .grupo h3{font-size:12px;color:var(--suave);letter-spacing:.14em;margin-bottom:12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.tile{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;background:var(--sup);border:2px solid var(--borde);
+.tile{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;background:var(--sup);border:2px solid var(--borde);border-radius:var(--r-chico);
   font:700 13px var(--mono);box-shadow:4px 4px 0 transparent;transition:transform .15s,box-shadow .15s,border-color .2s}
 .tile:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--sombra);border-color:var(--texto)}
 .tile img{width:28px;height:28px;object-fit:contain;flex:none}
@@ -147,7 +134,7 @@ h3{font:700 15px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;m
 
 /* 03 · Trabajos */
 .trabajos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.trabajo{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--sup);border:2px solid var(--borde);
+.trabajo{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--sup);border:2px solid var(--borde);border-radius:var(--r);overflow:hidden;
   box-shadow:6px 6px 0 var(--sombra);transition:transform .18s,box-shadow .18s}
 a.trabajo:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sombra)}
 .trabajo .barra{justify-content:space-between;border-color:var(--borde);color:var(--suave);letter-spacing:.05em;font-size:11.5px}
@@ -165,13 +152,13 @@ a.trabajo:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sombra
 .ventana .barra{background:var(--sup-2)}
 .ventana .barra b{margin-left:8px}
 .puntos{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px}
-.puntos li{display:flex;gap:14px;padding:16px;background:var(--sup);border:2px solid var(--borde)}
+.puntos li{display:flex;gap:14px;padding:16px;background:var(--sup);border:2px solid var(--borde);border-radius:var(--r-chico)}
 .puntos svg{width:22px;height:22px;color:var(--acento);margin-top:3px}
 
 /* 05 · Formación */
 .linea{list-style:none;margin:0;padding:0;border-left:2px solid var(--borde)}
 .linea li{position:relative;padding:0 0 26px 28px}
-.linea li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;background:var(--bordo);border:2px solid var(--oro)}
+.linea li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;background:var(--bordo);border:2px solid var(--oro);border-radius:50%}
 .linea .indice{display:block;margin-bottom:4px}
 .linea b{font:700 15px var(--mono);text-transform:uppercase}
 .linea p{margin:4px 0 0;color:var(--suave)}
@@ -183,10 +170,10 @@ footer{margin-left:var(--lado);padding:28px clamp(20px,5vw,72px);font:500 12px v
 
 /* ── Cursor propio (solo compu con mouse) ────────────────────────── */
 .cur{position:fixed;left:0;top:0;width:0;height:0;z-index:300;pointer-events:none;display:none}
-.cur__caja{position:fixed;left:-100px;top:-100px;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid var(--oro);
+.cur__caja{position:fixed;left:-100px;top:-100px;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid var(--oro);border-radius:50%;
   transition:width .2s,height .2s,margin .2s,background .2s,transform .25s}
-.cur__punto{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--oro);transform:translate(-100px,-100px)}
-.cur.sobre .cur__caja{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(185,155,112,.14);transform:rotate(45deg)}
+.cur__punto{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--oro);border-radius:50%;transform:translate(-100px,-100px)}
+.cur.sobre .cur__caja{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(185,155,112,.14)}
 .cur.apreta .cur__caja{transform:scale(.8)}
 html.con-cursor .cur{display:block}
 html.con-cursor body, html.con-cursor a, html.con-cursor button{cursor:none}
@@ -200,23 +187,15 @@ html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!importan
 
 /* ── Tablet y celular ────────────────────────────────────────────── */
 @media (max-width:980px){
-  :root{--lado:0px}
-  .lado{position:sticky;top:0;right:0;bottom:auto;width:auto;flex-direction:row;align-items:center;padding:10px 14px;border-right:0;border-bottom:2px solid var(--borde)}
-  .quien{border:0;padding:0}
-  .lado nav{display:none}
-  .lado > .btn{margin:0 0 0 auto;width:auto;min-height:44px;padding:0 14px}
-  .controles{top:10px;right:70px;padding:0;gap:6px;border:0;background:transparent}
+  .controles{top:12px;right:12px}
   .controles span{display:none}
   main > section{padding:64px 0 40px}
-  .hero{padding-top:40px !important}
+  .hero{padding-top:80px !important}
   .trabajos{grid-template-columns:1fr 1fr}
   .partido{grid-template-columns:1fr}
 }
 @media (max-width:600px){
   body{font-size:17px}
-  .lado > .btn span{display:none}
-  .quien small{display:none}
-  .lado > .btn{width:44px;padding:0}
   .hero__titulo{padding:24px 20px}
   .cifras,.trabajos{grid-template-columns:1fr}
   .tiles{grid-template-columns:1fr 1fr}
@@ -250,21 +229,6 @@ html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!importan
 <!-- Cursor -->
 <div class="cur" aria-hidden="true"><div class="cur__caja"></div><div class="cur__punto"></div></div>
 
-<!-- Barra lateral -->
-<aside class="lado" aria-label="Navegación">
-  <a class="quien" href="#sobre-mi"><span class="mm">MM</span><span><b>Máximo Marsilli</b><small>Community manager</small></span></a>
-  <nav aria-label="Secciones">
-    <ul class="menu">
-      <li><a href="#sobre-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Sobre mí</a></li>
-      <li><a href="#herramientas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1c.32-.32.86-.22.98.22a6 6 0 0 1-8.26 7.06l-7.91 7.91a1 1 0 0 1-3-3l7.91-7.91a6 6 0 0 1 7.06-8.26c.44.12.54.66.22.98z"/></svg>Herramientas</a></li>
-      <li><a href="#trabajos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Trabajos</a></li>
-      <li><a href="#web-ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"/></svg>Web e IA</a></li>
-      <li><a href="#formacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Formación</a></li>
-      <li><a href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7l-8.99 5.73a2 2 0 0 1-2.01 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>Contacto</a></li>
-    </ul>
-  </nav>
-  <a class="btn" href="mailto:maxmars2019@gmail.com?subject=Contacto%20desde%20tu%20portfolio" aria-label="Escribime por mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7l-8.99 5.73a2 2 0 0 1-2.01 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg><span>Escribime</span></a>
-</aside>
 
 <!-- Controles -->
 <div class="controles" role="group" aria-label="Controles">
@@ -282,6 +246,11 @@ html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!importan
       <span class="indice">01 · Sobre mí</span>
       <h1 id="t-sobre">Community manager y <em>editor de video</em></h1>
       <p>Soy Secretario de Comunicación y Prensa de la Juventud PRO Avellaneda. Planifico, escribo, grabo y edito reels, carruseles animados y motion graphics para Instagram, TikTok y YouTube.</p>
+      <div class="acciones" style="margin-top:24px">
+        <a class="btn" href="#trabajos">Ver mis trabajos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7l7 7l-7 7"/></svg></a>
+        <a class="btn btn--hueco" href="#contacto">Contactarme</a>
+      </div>
     </div>
     <div class="terminal" data-ve>
       <div class="barra"><i></i><i></i><i></i><b>maxi@avellaneda: ~/jpro</b></div>
@@ -531,7 +500,7 @@ html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!importan
     document.body.style.overflow='';
     setTimeout(function(){entrada.hidden=true;},html.classList.contains('quieto')?0:650);
     arrancarConsola();
-    if(links[0]) links[0].focus({preventScroll:true});
+    var h=document.getElementById('t-sobre'); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
   }
   if(location.hash.length>1){entrada.hidden=true;abierta=false;arrancarConsola();}
   else{
