@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR">
+<html lang="es-AR" data-theme="oscuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,277 +8,544 @@
 <meta property="og:title" content="Máximo Marsilli · Community Manager y editor de video">
 <meta property="og:description" content="Redes, reels, carruseles animados, motion graphics y web. Avellaneda, Buenos Aires.">
 <meta property="og:image" content="img/elecciones.jpg">
-<meta name="theme-color" content="#71263C">
+<meta name="theme-color" content="#141417">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-  /* Marca Bordó Editorial (perfil/estilo-contenido.md) */
-  :root{
-    --bordo:#71263C; --marfil:#F7F5F0; --carbon:#202126; --oro:#B99B70;
-    --bordo-claro:#8A3650; --gris:#5B5A60; --linea:#DCD6CB;
-    --wrap:min(1120px, 100% - 32px);
-    --r:6px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--marfil);color:var(--carbon);font:400 18px/1.55 "Newsreader",Georgia,serif}
-  img{display:block;max-width:100%;height:auto}
-  a{color:inherit}
-  .wrap{width:var(--wrap);margin-inline:auto}
-  .skip{position:absolute;left:-999px;top:8px;background:var(--carbon);color:var(--marfil);padding:10px 14px;z-index:20}
-  .skip:focus{left:16px}
-  :focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+/* ── Marca Bordó Editorial en modo oscuro ─────────────────────────── */
+:root{
+  --bordo:#71263C; --oro:#B99B70; --marfil:#F7F5F0;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --serif:"Newsreader",Georgia,serif;
+  --display:"Anton",Impact,sans-serif;
+  --lado:260px;
+}
+[data-theme="oscuro"]{
+  --fondo:#141417; --sup:#1C1C20; --sup-2:#232328; --borde:#3A3A41; --texto:#EDEAE3; --suave:#A9A49B;
+  --grilla:rgba(237,234,227,.045); --sombra:var(--bordo); --acento:var(--oro);
+}
+[data-theme="claro"]{
+  --fondo:#F7F5F0; --sup:#FFFFFF; --sup-2:#EFEBE3; --borde:#202126; --texto:#202126; --suave:#55545A;
+  --grilla:rgba(32,33,38,.06); --sombra:#202126; --acento:var(--bordo);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--fondo);color:var(--texto);font:400 18px/1.6 var(--serif);
+  background-image:linear-gradient(var(--grilla) 1px,transparent 1px),linear-gradient(90deg,var(--grilla) 1px,transparent 1px);
+  background-size:40px 40px;background-attachment:fixed;transition:background-color .3s,color .3s}
+body::before{content:"";position:fixed;top:-20vh;right:-10vw;width:70vw;height:70vw;pointer-events:none;z-index:0;
+  background:radial-gradient(closest-side,rgba(113,38,60,.28),transparent 70%)}
+[data-theme="claro"] body::before{background:radial-gradient(closest-side,rgba(113,38,60,.10),transparent 70%)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--oro);color:#141417;padding:10px 14px;font:600 14px var(--mono)}
+.skip:focus{left:16px}
+svg{flex:none}
 
-  h1,h2,h3,.cifra,.marca{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;margin:0}
-  h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:.4em}
-  h3{font-size:1.35rem;line-height:1.1}
-  p{margin:0 0 1em}
-  .bajada{font-size:1.15rem;max-width:44ch;color:var(--gris)}
+/* ── Cajas duras con sombra corrida ──────────────────────────────── */
+.caja{background:var(--sup);border:2px solid var(--borde);box-shadow:6px 6px 0 var(--sombra)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  background:var(--bordo);color:var(--marfil);padding:9px 12px;border:2px solid var(--bordo)}
+.tag--borde{background:transparent;color:var(--acento);border-color:var(--borde)}
+.indice{font:600 13px var(--mono);color:var(--acento);letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;
+  font:700 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  border:2px solid var(--oro);background:var(--oro);color:#141417;box-shadow:4px 4px 0 var(--bordo);
+  transition:transform .15s,box-shadow .15s,background .2s,color .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--bordo)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bordo)}
+.btn--hueco{background:transparent;color:var(--texto);border-color:var(--texto);box-shadow:4px 4px 0 var(--borde)}
+.btn--hueco:hover{box-shadow:6px 6px 0 var(--borde)}
+.btn svg,.btn img{width:18px;height:18px}
 
-  /* Nav */
-  .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--marfil) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:16px}
-  .marca{font-size:1.5rem;color:var(--bordo);text-decoration:none}
-  .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-  .nav ul a{text-decoration:none;font-size:1rem;padding:10px 0;background:linear-gradient(var(--bordo),var(--bordo)) 0 100%/0 2px no-repeat;transition:background-size .25s}
-  .nav ul a:hover{background-size:100% 2px}
+/* ── Pantalla de entrada ─────────────────────────────────────────── */
+.entrada{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:72px max(24px,8vw);background-color:var(--fondo);
+  background-image:linear-gradient(var(--grilla) 1px,transparent 1px),linear-gradient(90deg,var(--grilla) 1px,transparent 1px);background-size:40px 40px;
+  transition:opacity .6s ease,visibility .6s,transform .6s ease}
+.entrada::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60vw 50vh at 30% 45%,rgba(113,38,60,.35),transparent 70%)}
+.entrada > *{position:relative}
+.entrada.fuera{opacity:0;visibility:hidden;transform:translateY(-3%)}
+.entrada[hidden]{display:none}
+.entrada__top,.entrada__pie{position:absolute !important;left:max(24px,8vw);right:max(24px,8vw);display:flex;justify-content:space-between;gap:16px;font:600 13px var(--mono);color:var(--suave)}
+.entrada__top{top:24px}.entrada__pie{bottom:24px}
+.entrada h1{font:400 clamp(3.4rem,11vw,9.5rem)/.92 var(--display);text-transform:uppercase;margin:22px 0 18px}
+.entrada h1 .l{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}
+.entrada h1 .l span{display:inline-block}
+.entrada p{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--suave);max-width:46ch;margin:16px 0 30px}
+.acciones{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.pista{font:500 12px var(--mono);color:var(--suave)}
+.anim .entrada h1 .l span{animation:sube .9s cubic-bezier(.2,.8,.2,1) both}
+.anim .entrada h1 .l:nth-child(2) span{animation-delay:.12s}
+.anim .entrada .tag,.anim .entrada p,.anim .entrada .acciones{animation:aparece .7s .35s both}
+@keyframes sube{from{transform:translateY(105%)}to{transform:none}}
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-  /* Botones */
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r);font:600 1rem/1 "Newsreader",serif;text-decoration:none;border:2px solid var(--bordo);transition:transform .15s,background .2s,color .2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:active{transform:translateY(0) scale(.98)}
-  .btn--lleno{background:var(--bordo);color:var(--marfil)}
-  .btn--lleno:hover{background:var(--bordo-claro);border-color:var(--bordo-claro)}
-  .btn--borde{color:var(--bordo)}
-  .btn--borde:hover{background:var(--bordo);color:var(--marfil)}
-  .acciones{display:flex;flex-wrap:wrap;gap:12px}
+/* ── Barra lateral ───────────────────────────────────────────────── */
+.lado{position:fixed;top:0;bottom:0;left:0;width:var(--lado);z-index:20;display:flex;flex-direction:column;gap:18px;padding:20px 16px;
+  border-right:2px solid var(--borde);background:color-mix(in srgb,var(--fondo) 88%,transparent);backdrop-filter:blur(8px)}
+.quien{display:flex;gap:12px;align-items:center;text-decoration:none;padding-bottom:16px;border-bottom:2px solid var(--borde)}
+.mm{width:42px;height:42px;display:grid;place-items:center;background:var(--bordo);color:var(--marfil);font:400 20px var(--display);border:2px solid var(--oro);flex:none}
+.quien b{display:block;font:700 13px/1.25 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.quien small{display:block;font:600 11px/1.3 var(--mono);color:var(--acento);text-transform:uppercase;letter-spacing:.05em}
+.menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.menu a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;text-decoration:none;border:2px solid var(--borde);
+  font:700 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);background:var(--sup);transition:transform .15s,border-color .2s,color .2s,background .2s}
+.menu a:hover{transform:translateX(3px);color:var(--texto);border-color:var(--texto)}
+.menu a.activo{background:var(--oro);border-color:var(--oro);color:#141417}
+.menu svg{width:18px;height:18px}
+.lado > .btn{margin-top:auto;width:100%}
 
-  /* Hero */
-  .hero{min-height:calc(100svh - 61px);display:flex;align-items:center;padding:48px 0}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-  .nombre{font-style:italic;color:var(--bordo);font-size:1.25rem;margin-bottom:.6em}
-  .hero h1{font-size:clamp(3rem,7.4vw,6.2rem);color:var(--carbon)}
-  .hero h1 em{font-style:normal;color:var(--bordo)}
-  .hero .bajada{margin:1.1em 0 1.6em}
-  .hero figure{margin:0;aspect-ratio:9/14;max-height:72svh;justify-self:end;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px -24px rgba(32,33,38,.55)}
-  .hero figure img{width:100%;height:100%;object-fit:cover}
-  .datos{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px;padding-top:22px;border-top:1px solid var(--linea)}
-  .cifra{font-size:2.3rem;color:var(--bordo)}
-  .datos span{display:block;font-size:.95rem;color:var(--gris);max-width:18ch}
+.controles{position:fixed;top:16px;right:20px;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--sup);border:2px solid var(--borde)}
+.controles span{font:700 11px var(--mono);letter-spacing:.12em;color:var(--suave);margin:0 6px}
+.ctl{width:44px;height:44px;display:grid;place-items:center;background:transparent;color:var(--acento);border:2px solid var(--acento);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.ctl:hover{transform:translateY(-2px)}
+.ctl[aria-pressed="true"]{background:var(--acento);color:var(--fondo)}
+.ctl svg{width:18px;height:18px}
 
-  /* Secciones */
-  section.bloque{padding:96px 0;border-top:1px solid var(--linea)}
-  section.oscuro{background:var(--carbon);color:var(--marfil);border-top:0}
-  section.oscuro .bajada{color:#C9C4BA}
-  section.oscuro h2{color:var(--marfil)}
-  .cabeza{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+main{position:relative;z-index:1;margin-left:var(--lado);padding:0 clamp(20px,5vw,72px)}
+main > section{max-width:1080px;margin:0 auto;padding:110px 0 70px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+h2{font:400 clamp(2.2rem,4.6vw,3.6rem)/1 var(--display);text-transform:uppercase;margin:0 0 14px}
+h3{font:700 15px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.bajada{color:var(--suave);max-width:56ch;margin:0 0 28px}
 
-  .grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .tarjeta{display:block;text-decoration:none;color:inherit}
-  .tarjeta .foto{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:#2b2c31}
-  .tarjeta .foto img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-  .tarjeta:hover .foto img{transform:scale(1.03)}
-  .tarjeta{transition:transform .2s}
-  a.tarjeta:hover{transform:translateY(-2px)}
-  .tarjeta h3{margin:16px 0 6px}
-  .tarjeta p{font-size:1rem;margin:0}
-  .oscuro .tarjeta p{color:#C9C4BA}
-  .etiqueta{font-size:.85rem;letter-spacing:.04em;color:var(--oro);font-weight:600}
-  .ancho .foto{aspect-ratio:16/9}
+/* 01 · Sobre mí */
+.hero{display:grid;gap:28px;padding-top:96px !important}
+.hero__titulo{padding:34px 34px 30px}
+.hero__titulo h1{font:400 clamp(2.8rem,6.6vw,5.6rem)/.95 var(--display);text-transform:uppercase;margin:16px 0}
+.hero__titulo h1 em{font-style:normal;color:var(--acento)}
+.hero__titulo p{color:var(--suave);max-width:60ch;margin:0}
+.terminal{background:#0E0E11;border:2px solid var(--borde);box-shadow:6px 6px 0 var(--sombra);color:#E9E5DC}
+.barra{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid #2C2C33;font:600 12px var(--mono);color:#9C978E}
+.barra i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.barra i:nth-child(1){background:#E0605E}.barra i:nth-child(2){background:#E3B341}.barra i:nth-child(3){background:#5FBF6A}
+.barra b{margin-left:8px;font-weight:600}
+.terminal pre{margin:0;padding:18px 18px 22px;font:500 14.5px/1.75 var(--mono);white-space:pre-wrap;min-height:236px}
+.t-p{color:var(--oro)}.t-c{color:#8FB7E8}.t-n{color:#F0A7B8}.t-s{color:#9C978E}
+.cursor-t{display:inline-block;width:9px;height:1.1em;background:var(--oro);vertical-align:-3px}
+.anim .cursor-t{animation:titila 1s steps(1) infinite}
+@keyframes titila{50%{opacity:0}}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cifra{padding:18px 20px}
+.cifra b{display:block;font:400 2.4rem/1 var(--display);color:var(--acento);margin-bottom:6px}
+.cifra span{font-size:.95rem;color:var(--suave)}
 
-  .partido{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
-  .partido figure{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--linea)}
-  ul.puntos{padding-left:1.1em;margin:0 0 1.4em}
-  ul.puntos li{margin-bottom:.4em}
+/* 02 · Herramientas */
+.grupo{margin-bottom:26px}
+.grupo h3{font-size:12px;color:var(--suave);letter-spacing:.14em;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.tile{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;background:var(--sup);border:2px solid var(--borde);
+  font:700 13px var(--mono);box-shadow:4px 4px 0 transparent;transition:transform .15s,box-shadow .15s,border-color .2s}
+.tile:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--sombra);border-color:var(--texto)}
+.tile img{width:28px;height:28px;object-fit:contain;flex:none}
+.tile svg{width:26px;height:26px;color:var(--acento)}
+[data-theme="oscuro"] img.ink{filter:invert(1)}
 
-  .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
-  .chips li{border:1px solid var(--linea);border-radius:999px;padding:8px 16px;font-size:1rem;background:#fff}
-  .dos{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-  .dos h3{margin-bottom:14px;color:var(--bordo)}
+/* 03 · Trabajos */
+.trabajos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.trabajo{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--sup);border:2px solid var(--borde);
+  box-shadow:6px 6px 0 var(--sombra);transition:transform .18s,box-shadow .18s}
+a.trabajo:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sombra)}
+.trabajo .barra{justify-content:space-between;border-color:var(--borde);color:var(--suave);letter-spacing:.05em;font-size:11.5px}
+.trabajo .barra svg{width:16px;height:16px}
+.trabajo .foto{aspect-ratio:4/5;overflow:hidden;background:#0E0E11}
+.trabajo .foto img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.trabajo:hover .foto img{transform:scale(1.03)}
+.trabajo__txt{padding:16px 16px 18px}
+.trabajo__txt p{margin:8px 0 0;font-size:1rem;color:var(--suave)}
+.sub{margin:52px 0 22px;display:flex;align-items:center;gap:14px;font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.sub::after{content:"";flex:1;height:2px;background:var(--borde)}
 
-  .cierre{background:var(--bordo);color:var(--marfil);padding:96px 0}
-  .cierre h2{color:var(--marfil)}
-  .cierre .bajada{color:#EAD9DE}
-  .cierre .btn--lleno{background:var(--marfil);color:var(--bordo);border-color:var(--marfil)}
-  .cierre .btn--borde{color:var(--marfil);border-color:var(--marfil)}
-  .cierre .btn--borde:hover{background:var(--marfil);color:var(--bordo)}
-  footer{padding:24px 0;font-size:.9rem;color:var(--gris)}
+/* 04 · Web e IA */
+.partido{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:start}
+.ventana .barra{background:var(--sup-2)}
+.ventana .barra b{margin-left:8px}
+.puntos{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px}
+.puntos li{display:flex;gap:14px;padding:16px;background:var(--sup);border:2px solid var(--borde)}
+.puntos svg{width:22px;height:22px;color:var(--acento);margin-top:3px}
 
-  /* Entrada única del hero */
-  @media (prefers-reduced-motion:no-preference){
-    [data-enter]{animation:entra .7s cubic-bezier(.2,.7,.2,1) both}
-    [data-enter="2"]{animation-delay:.12s}
-    [data-enter="3"]{animation-delay:.24s}
-    @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* 05 · Formación */
+.linea{list-style:none;margin:0;padding:0;border-left:2px solid var(--borde)}
+.linea li{position:relative;padding:0 0 26px 28px}
+.linea li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;background:var(--bordo);border:2px solid var(--oro)}
+.linea .indice{display:block;margin-bottom:4px}
+.linea b{font:700 15px var(--mono);text-transform:uppercase}
+.linea p{margin:4px 0 0;color:var(--suave)}
 
-  @media (max-width:900px){
-    .hero .wrap,.partido,.dos{grid-template-columns:1fr}
-    .hero figure{justify-self:start;max-height:none;width:min(320px,100%)}
-    .grilla{grid-template-columns:1fr 1fr}
-    .partido figure{order:2}
-    .nav ul{display:none}
-  }
-  @media (max-width:560px){
-    body{font-size:17px}
-    .grilla{grid-template-columns:1fr}
-    .acciones .btn{width:100%}
-    section.bloque,.cierre{padding:64px 0}
-    .cabeza{display:block}
-  }
+/* 06 · Contacto */
+.contacto{padding:40px}
+.contacto h2{margin-top:14px}
+footer{margin-left:var(--lado);padding:28px clamp(20px,5vw,72px);font:500 12px var(--mono);color:var(--suave);border-top:2px solid var(--borde);position:relative;z-index:1}
+
+/* ── Cursor propio (solo compu con mouse) ────────────────────────── */
+.cur{position:fixed;left:0;top:0;width:0;height:0;z-index:300;pointer-events:none;display:none}
+.cur__caja{position:fixed;left:-100px;top:-100px;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid var(--oro);
+  transition:width .2s,height .2s,margin .2s,background .2s,transform .25s}
+.cur__punto{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--oro);transform:translate(-100px,-100px)}
+.cur.sobre .cur__caja{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(185,155,112,.14);transform:rotate(45deg)}
+.cur.apreta .cur__caja{transform:scale(.8)}
+html.con-cursor .cur{display:block}
+html.con-cursor body, html.con-cursor a, html.con-cursor button{cursor:none}
+
+/* Aparición única de cada bloque al llegar */
+.anim [data-ve]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.anim [data-ve].visto{opacity:1;transform:none}
+
+/* Sin movimiento (botón de pausa o preferencia del sistema) */
+html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* ── Tablet y celular ────────────────────────────────────────────── */
+@media (max-width:980px){
+  :root{--lado:0px}
+  .lado{position:sticky;top:0;right:0;bottom:auto;width:auto;flex-direction:row;align-items:center;padding:10px 14px;border-right:0;border-bottom:2px solid var(--borde)}
+  .quien{border:0;padding:0}
+  .lado nav{display:none}
+  .lado > .btn{margin:0 0 0 auto;width:auto;min-height:44px;padding:0 14px}
+  .controles{top:10px;right:70px;padding:0;gap:6px;border:0;background:transparent}
+  .controles span{display:none}
+  main > section{padding:64px 0 40px}
+  .hero{padding-top:40px !important}
+  .trabajos{grid-template-columns:1fr 1fr}
+  .partido{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .lado > .btn span{display:none}
+  .quien small{display:none}
+  .lado > .btn{width:44px;padding:0}
+  .hero__titulo{padding:24px 20px}
+  .cifras,.trabajos{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile{font-size:12px;gap:10px;padding:12px 10px}
+  .terminal pre{font-size:12.5px;min-height:270px}
+  .contacto{padding:26px 20px}
+  .contacto .btn,.entrada .btn{width:100%}
+  .cab{flex-direction:column;align-items:flex-start}
+  .entrada__top span:last-child{display:none}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#sobre-mi">Saltar al contenido</a>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="marca" href="#">MM</a>
-    <nav aria-label="Secciones">
-      <ul>
-        <li><a href="#video">Video</a></li>
-        <li><a href="#redes">Redes</a></li>
-        <li><a href="#web">Web e IA</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn--lleno" href="mailto:maxmars2019@gmail.com?subject=Contacto%20desde%20tu%20portfolio">Escribime</a>
+<!-- Pantalla de entrada -->
+<div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entrada-titulo">
+  <div class="entrada__top"><span>MM // Portfolio</span><span>Avellaneda · Buenos Aires</span></div>
+  <span class="tag tag--borde">01 · Identidad</span>
+  <h1 id="entrada-titulo"><span class="l"><span>Máximo</span></span><span class="l"><span>Marsilli</span></span></h1>
+  <span class="tag">Community manager · Editor de video</span>
+  <p>Manejo la comunicación de la Juventud PRO Avellaneda: reels, carruseles animados, motion graphics y su sitio web.</p>
+  <div class="acciones">
+    <button class="btn" id="entrar" type="button">Entrar al portfolio
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7l7 7l-7 7"/></svg></button>
+    <span class="pista">o apretá Enter · bajá para entrar</span>
   </div>
-</header>
+  <div class="entrada__pie"><span>Tu recorrido empieza acá.</span><span>[ 01 / 02 ]</span></div>
+</div>
+
+<!-- Cursor -->
+<div class="cur" aria-hidden="true"><div class="cur__caja"></div><div class="cur__punto"></div></div>
+
+<!-- Barra lateral -->
+<aside class="lado" aria-label="Navegación">
+  <a class="quien" href="#sobre-mi"><span class="mm">MM</span><span><b>Máximo Marsilli</b><small>Community manager</small></span></a>
+  <nav aria-label="Secciones">
+    <ul class="menu">
+      <li><a href="#sobre-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Sobre mí</a></li>
+      <li><a href="#herramientas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1c.32-.32.86-.22.98.22a6 6 0 0 1-8.26 7.06l-7.91 7.91a1 1 0 0 1-3-3l7.91-7.91a6 6 0 0 1 7.06-8.26c.44.12.54.66.22.98z"/></svg>Herramientas</a></li>
+      <li><a href="#trabajos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Trabajos</a></li>
+      <li><a href="#web-ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"/></svg>Web e IA</a></li>
+      <li><a href="#formacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0zM22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Formación</a></li>
+      <li><a href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7l-8.99 5.73a2 2 0 0 1-2.01 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>Contacto</a></li>
+    </ul>
+  </nav>
+  <a class="btn" href="mailto:maxmars2019@gmail.com?subject=Contacto%20desde%20tu%20portfolio" aria-label="Escribime por mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7l-8.99 5.73a2 2 0 0 1-2.01 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg><span>Escribime</span></a>
+</aside>
+
+<!-- Controles -->
+<div class="controles" role="group" aria-label="Controles">
+  <span>CONTROLES</span>
+  <button class="ctl" id="ctl-tema" type="button" aria-pressed="false" aria-label="Tema claro">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  <button class="ctl" id="ctl-mov" type="button" aria-pressed="false" aria-label="Pausar el movimiento">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></svg></button>
+</div>
 
 <main id="contenido">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <p class="nombre" data-enter>Máximo Marsilli · Avellaneda, Buenos Aires</p>
-        <h1 data-enter="2">Community manager y <em>editor de video</em></h1>
-        <p class="bajada" data-enter="3">Manejo la comunicación de la Juventud PRO Avellaneda: planifico, escribo, grabo y edito reels, carruseles animados y motion graphics para Instagram, TikTok y YouTube.</p>
-        <div class="acciones" data-enter="3">
-          <a class="btn btn--lleno" href="#video">Ver mis trabajos</a>
-          <a class="btn btn--borde" href="https://www.linkedin.com/in/maximo-marsilli-901508318/" rel="noopener">Ver mi LinkedIn</a>
-        </div>
-        <div class="datos" data-enter="3">
-          <p><b class="cifra">1.550</b><span>seguidores en el Instagram de la JPRO Avellaneda</span></p>
-          <p><b class="cifra">41.416</b><span>vistas en 30 días, entre noviembre y diciembre de 2026</span></p>
-          <p><b class="cifra">2.627</b><span>vistas del reel con más alcance de ese mes</span></p>
-        </div>
-      </div>
-      <figure data-enter="2">
-        <img src="img/elecciones.jpg" width="720" height="1280" alt="Fotograma del reel sobre las elecciones de 1983, con títulos animados sobre la toma">
-      </figure>
+  <!-- 01 · Sobre mí -->
+  <section id="sobre-mi" class="hero" aria-labelledby="t-sobre">
+    <div class="caja hero__titulo" data-ve>
+      <span class="indice">01 · Sobre mí</span>
+      <h1 id="t-sobre">Community manager y <em>editor de video</em></h1>
+      <p>Soy Secretario de Comunicación y Prensa de la Juventud PRO Avellaneda. Planifico, escribo, grabo y edito reels, carruseles animados y motion graphics para Instagram, TikTok y YouTube.</p>
+    </div>
+    <div class="terminal" data-ve>
+      <div class="barra"><i></i><i></i><i></i><b>maxi@avellaneda: ~/jpro</b></div>
+      <pre id="consola" aria-label="Números del Instagram de la JPRO Avellaneda en 30 días: 1.550 seguidores, 41.416 vistas y 2.627 vistas en el reel con más alcance"></pre>
+    </div>
+    <div class="cifras">
+      <div class="caja cifra" data-ve><b>1.550</b><span>seguidores en el Instagram de la JPRO Avellaneda</span></div>
+      <div class="caja cifra" data-ve><b>41.416</b><span>vistas en 30 días, entre noviembre y diciembre de 2026</span></div>
+      <div class="caja cifra" data-ve><b>2.627</b><span>vistas del reel con más alcance de ese mes</span></div>
     </div>
   </section>
 
-  <section class="bloque oscuro" id="video">
-    <div class="wrap">
-      <div class="cabeza">
-        <div>
-          <h2>Video y motion graphics</h2>
-          <p class="bajada">Guion, grabación, edición y animación. Los motion graphics los hago en After Effects y también en código, con IA.</p>
-        </div>
-        <a class="btn btn--borde" style="color:var(--marfil);border-color:var(--marfil)" href="https://www.instagram.com/maxi_marsilli/" rel="noopener">Ver mi Instagram</a>
-      </div>
-      <div class="grilla">
-        <div class="tarjeta">
-          <div class="foto"><img src="img/elecciones-graficos.jpg" width="720" height="1280" loading="lazy" alt="Reel sobre las elecciones de 1983 con el gráfico animado del resultado Alfonsín contra Luder"></div>
-          <h3>Reel de las elecciones de 1983</h3>
-          <p>Toma a cámara con títulos y gráficos animados que caen con cada palabra.</p>
-        </div>
-        <div class="tarjeta">
-          <div class="foto"><img src="img/isla.jpg" width="1280" height="720" loading="lazy" alt="Mapa animado de la Antártida con la Isla Decepción marcada, febrero de 1953"></div>
-          <h3>Isla Decepción, 1953</h3>
-          <p>Video horizontal para YouTube con mapas que se trazan y fechas animadas.</p>
-        </div>
-        <div class="tarjeta">
-          <div class="foto"><img src="img/capitalismo.jpg" width="720" height="1280" loading="lazy" alt="Escena animada en bloques que explica la propiedad privada"></div>
-          <h3>Capitalismo en bloques</h3>
-          <p>Video explicativo animado de punta a punta, con voz en off y subtítulos palabra a palabra.</p>
-        </div>
+  <!-- 02 · Herramientas -->
+  <section id="herramientas" aria-labelledby="t-herr">
+    <div class="cab"><span class="tag">Herramientas</span><span class="indice">STACK · 02</span></div>
+    <h2 id="t-herr">Lo que uso todos los días</h2>
+    <div class="grupo" data-ve>
+      <h3>Edición y motion graphics</h3>
+      <div class="tiles">
+        <div class="tile"><img src="icons/premiere.svg" alt="" width="40" height="39">Premiere Pro</div>
+        <div class="tile"><img src="icons/after-effects.svg" alt="" width="40" height="39">After Effects</div>
+        <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.3 3.46l3.02 3.96M20.2 6L3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3zM3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm3.18-5.72l3.1 3.9"/></svg>CapCut</div>
       </div>
     </div>
-  </section>
-
-  <section class="bloque" id="redes">
-    <div class="wrap">
-      <div class="cabeza">
-        <div>
-          <h2>Carruseles para Instagram</h2>
-          <p class="bajada">Cada placa animada, con datos y fuentes chequeadas. Para la JPRO Avellaneda y para mi cuenta de historia argentina.</p>
-        </div>
-        <a class="btn btn--borde" href="https://www.instagram.com/jpro_avellaneda/" rel="noopener">Ver la cuenta de la JPRO</a>
+    <div class="grupo" data-ve>
+      <h3>Redes</h3>
+      <div class="tiles">
+        <div class="tile"><img class="ink" src="icons/instagram.svg" alt="" width="40" height="40">Instagram</div>
+        <div class="tile"><img src="icons/tiktok.svg" alt="" width="35" height="40">TikTok</div>
+        <div class="tile"><img src="icons/youtube.svg" alt="" width="40" height="28">YouTube</div>
       </div>
-      <div class="grilla">
-        <div class="tarjeta">
-          <div class="foto"><img src="img/tasas.jpg" width="720" height="900" loading="lazy" alt="Portada del carrusel sobre la suba de tasas en Avellaneda"></div>
-          <span class="etiqueta">JPRO Avellaneda</span>
-          <h3>Tasas municipales 2027</h3>
-          <p>Las tasas que votó el Concejo Deliberante y el número que el municipio no da, en seis placas.</p>
-        </div>
-        <a class="tarjeta" href="https://www.instagram.com/p/DggPiHwDQLw/" rel="noopener">
-          <div class="foto"><img src="img/empleados.jpg" width="720" height="900" loading="lazy" alt="Portada del carrusel sobre los empleados municipales de Avellaneda"></div>
-          <span class="etiqueta">JPRO Avellaneda</span>
-          <h3>Empleados municipales</h3>
-          <p>Ocho placas animadas sobre los datos de personal que el municipio no publica. 1.275 vistas en Instagram.</p>
-        </a>
-        <div class="tarjeta">
-          <div class="foto"><img src="img/laica.jpg" width="720" height="900" loading="lazy" alt="Portada del carrusel sobre el debate laica o libre de 1958"></div>
-          <span class="etiqueta">@maxi_marsilli</span>
-          <h3>Laica o libre, 1958</h3>
-          <p>Historia argentina en ocho placas: dos hermanos, dos marchas y quién puede dar títulos universitarios.</p>
-        </div>
+    </div>
+    <div class="grupo" data-ve>
+      <h3>Inteligencia artificial</h3>
+      <div class="tiles">
+        <div class="tile"><img src="icons/claude.svg" alt="" width="40" height="40">Claude</div>
+        <div class="tile"><img class="ink" src="icons/openai.svg" alt="" width="39" height="40">ChatGPT</div>
+        <div class="tile"><img class="ink" src="icons/elevenlabs.svg" alt="" width="25" height="40">ElevenLabs</div>
+      </div>
+    </div>
+    <div class="grupo" data-ve>
+      <h3>Web</h3>
+      <div class="tiles">
+        <div class="tile"><img src="icons/html-5.svg" alt="" width="28" height="40">HTML</div>
+        <div class="tile"><img src="icons/css.svg" alt="" width="40" height="40">CSS</div>
+        <div class="tile"><img src="icons/javascript.svg" alt="" width="40" height="40">JavaScript</div>
+        <div class="tile"><img src="icons/firebase.svg" alt="" width="32" height="40">Firebase</div>
       </div>
     </div>
   </section>
 
-  <section class="bloque" id="web">
-    <div class="wrap partido">
-      <figure><img src="img/web-jpro.jpg" width="1280" height="800" loading="lazy" alt="Página de inicio de jproavellaneda.com.ar"></figure>
-      <div>
-        <h2>Sitio web e IA aplicada</h2>
-        <p class="bajada">Diseñé y desarrollé el sitio oficial de la JPRO Avellaneda, frontend y backend, con agenda, noticias y buzón vecinal.</p>
+  <!-- 03 · Trabajos -->
+  <section id="trabajos" aria-labelledby="t-trab">
+    <div class="cab"><span class="tag">Trabajos</span><span class="indice">PIEZAS · 03</span></div>
+    <h2 id="t-trab">Video y motion graphics</h2>
+    <p class="bajada">Guion, grabación, edición y animación. Los motion graphics los hago en After Effects y también en código, con IA.</p>
+    <div class="trabajos">
+      <article class="trabajo" data-ve>
+        <div class="barra"><span>REEL · @maxi_marsilli</span></div>
+        <div class="foto"><img src="img/elecciones-graficos.jpg" width="720" height="1280" loading="lazy" alt="Reel sobre las elecciones de 1983 con el gráfico animado del resultado Alfonsín contra Luder"></div>
+        <div class="trabajo__txt"><h3>Elecciones de 1983</h3><p>Toma a cámara con títulos y gráficos animados que caen con cada palabra.</p></div>
+      </article>
+      <article class="trabajo" data-ve>
+        <div class="barra"><span>VIDEO · YouTube</span></div>
+        <div class="foto"><img src="img/isla.jpg" width="1280" height="720" loading="lazy" alt="Mapa animado de la Antártida con la Isla Decepción marcada, febrero de 1953"></div>
+        <div class="trabajo__txt"><h3>Isla Decepción, 1953</h3><p>Video horizontal con mapas que se trazan y fechas animadas.</p></div>
+      </article>
+      <article class="trabajo" data-ve>
+        <div class="barra"><span>EXPLICATIVO · 100 % animado</span></div>
+        <div class="foto"><img src="img/capitalismo.jpg" width="720" height="1280" loading="lazy" alt="Escena animada en bloques que explica la propiedad privada"></div>
+        <div class="trabajo__txt"><h3>Capitalismo en bloques</h3><p>Animado de punta a punta, con voz en off y subtítulos palabra a palabra.</p></div>
+      </article>
+    </div>
+
+    <h2 class="sub">Carruseles para Instagram</h2>
+    <div class="trabajos">
+      <article class="trabajo" data-ve>
+        <div class="barra"><span>CARRUSEL · JPRO Avellaneda</span></div>
+        <div class="foto"><img src="img/tasas.jpg" width="720" height="900" loading="lazy" alt="Portada del carrusel sobre la suba de tasas en Avellaneda"></div>
+        <div class="trabajo__txt"><h3>Tasas municipales 2027</h3><p>Las tasas que votó el Concejo Deliberante y el número que el municipio no da, en seis placas.</p></div>
+      </article>
+      <a class="trabajo" href="https://www.instagram.com/p/DggPiHwDQLw/" rel="noopener" data-ve>
+        <div class="barra"><span>CARRUSEL · JPRO Avellaneda</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></div>
+        <div class="foto"><img src="img/empleados.jpg" width="720" height="900" loading="lazy" alt="Portada del carrusel sobre los empleados municipales de Avellaneda"></div>
+        <div class="trabajo__txt"><h3>Empleados municipales</h3><p>Ocho placas animadas sobre los datos de personal que el municipio no publica. 1.275 vistas.</p></div>
+      </a>
+      <article class="trabajo" data-ve>
+        <div class="barra"><span>CARRUSEL · @maxi_marsilli</span></div>
+        <div class="foto"><img src="img/laica.jpg" width="720" height="900" loading="lazy" alt="Portada del carrusel sobre el debate laica o libre de 1958"></div>
+        <div class="trabajo__txt"><h3>Laica o libre, 1958</h3><p>Historia argentina en ocho placas: dos hermanos, dos marchas y quién puede dar títulos universitarios.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 · Web e IA -->
+  <section id="web-ia" aria-labelledby="t-web">
+    <div class="cab"><span class="tag">Web e IA</span><span class="indice">DESPLIEGUE · 04</span></div>
+    <h2 id="t-web">Sitio de la JPRO e IA aplicada</h2>
+    <div class="partido">
+      <a class="trabajo ventana" href="https://jproavellaneda.com.ar" rel="noopener" data-ve>
+        <div class="barra"><i></i><i></i><i></i><b>jproavellaneda.com.ar</b></div>
+        <img src="img/web-jpro.jpg" width="1280" height="800" loading="lazy" alt="Página de inicio de jproavellaneda.com.ar">
+      </a>
+      <div data-ve>
         <ul class="puntos">
-          <li>Armé un sistema de agentes de IA que prepara borradores de prensa, contenido, monitoreo de medios y placas. Yo reviso y publico.</li>
-          <li>Uso Claude, ChatGPT y ElevenLabs para guiones, voces en off y animaciones en código.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span>Diseñé y desarrollé el sitio oficial de la agrupación, frontend y backend, con agenda, noticias y buzón vecinal.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></svg><span>Armé un sistema de agentes de IA que prepara borradores de prensa, contenido, monitoreo de medios y placas. Yo reviso y publico.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8M4 17l6-6l-6-6"/></svg><span>Uso Claude, ChatGPT y ElevenLabs para guiones, voces en off y animaciones en código.</span></li>
         </ul>
-        <a class="btn btn--lleno" href="https://jproavellaneda.com.ar" rel="noopener">Ver el sitio</a>
+        <a class="btn" href="https://jproavellaneda.com.ar" rel="noopener">Ver el sitio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
       </div>
     </div>
   </section>
 
-  <section class="bloque" id="sobre-mi">
-    <div class="wrap dos">
-      <div>
-        <h2>Herramientas</h2>
-        <ul class="chips">
-          <li>Adobe Premiere Pro</li><li>Adobe After Effects</li><li>CapCut</li>
-          <li>Instagram</li><li>TikTok</li><li>YouTube</li>
-          <li>Claude</li><li>ChatGPT</li><li>ElevenLabs</li><li>HTML, CSS y JavaScript</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Sobre mí</h2>
-        <p>Tengo 18 años y estudio Abogacía en la Universidad de Buenos Aires. Soy Secretario de Comunicación y Prensa de la Juventud PRO Avellaneda.</p>
-        <p>Orador destacado en el Modelo de Naciones Unidas de mi colegio (2024). Inglés intermedio.</p>
-      </div>
-    </div>
+  <!-- 05 · Formación -->
+  <section id="formacion" aria-labelledby="t-form">
+    <div class="cab"><span class="tag">Formación</span><span class="indice">EDUCACIÓN · 05</span></div>
+    <h2 id="t-form">Estudios y oratoria</h2>
+    <ul class="linea" data-ve>
+      <li><span class="indice">En curso</span><b>Abogacía · Universidad de Buenos Aires</b><p>Estudio Abogacía en la UBA.</p></li>
+      <li><span class="indice">Octubre de 2024</span><b>Orador destacado · Modelo de Naciones Unidas</b><p>Certificado del Colegio Modelo John F. Kennedy.</p></li>
+      <li><span class="indice">Agosto de 2024</span><b>AMBA Debate · Universidad del Salvador</b><p>Participación con la agrupación Conciencia Joven.</p></li>
+      <li><span class="indice">Completo</span><b>Secundario · Colegio Modelo John F. Kennedy</b><p>Inglés intermedio, oral y escrito.</p></li>
+    </ul>
   </section>
 
-  <section class="cierre" id="contacto">
-    <div class="wrap">
-      <h2>Contacto</h2>
-      <p class="bajada">Busco un puesto junior de community manager, creación de contenido o edición de video.</p>
+  <!-- 06 · Contacto -->
+  <section id="contacto" aria-labelledby="t-cont">
+    <div class="caja contacto" data-ve>
+      <span class="indice">06 · Contacto</span>
+      <h2 id="t-cont">Busco un puesto junior</h2>
+      <p class="bajada">Community manager, creación de contenido o edición de video. Respondo por mail o por LinkedIn.</p>
       <div class="acciones">
-        <a class="btn btn--lleno" href="mailto:maxmars2019@gmail.com?subject=Contacto%20desde%20tu%20portfolio">Escribime por mail</a>
-        <a class="btn btn--borde" href="https://www.linkedin.com/in/maximo-marsilli-901508318/" rel="noopener">Ver mi LinkedIn</a>
+        <a class="btn" href="mailto:maxmars2019@gmail.com?subject=Contacto%20desde%20tu%20portfolio">Escribime por mail
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7l-8.99 5.73a2 2 0 0 1-2.01 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg></a>
+        <a class="btn btn--hueco" href="https://www.linkedin.com/in/maximo-marsilli-901508318/" rel="noopener"><img src="icons/linkedin.svg" alt="" width="20" height="20">Ver mi LinkedIn</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">© 2026 Máximo Marsilli · Avellaneda, Buenos Aires</div>
-</footer>
+<footer>© 2026 Máximo Marsilli · Avellaneda, Buenos Aires · Los nombres y logos de productos son marcas de sus dueños.</footer>
+
+<script>
+(function(){
+  var html=document.documentElement;
+  var reducido=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function guardar(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function leer(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+  /* Tema y movimiento, recordados */
+  var tema=leer('mm-tema'); if(tema==='claro'||tema==='oscuro') html.dataset.theme=tema;
+  var quieto=reducido||leer('mm-quieto')==='1';
+  html.classList.add(quieto?'quieto':'anim');
+  var bTema=document.getElementById('ctl-tema'), bMov=document.getElementById('ctl-mov');
+  function pintarCtl(){
+    var claro=html.dataset.theme==='claro', q=html.classList.contains('quieto');
+    bTema.setAttribute('aria-pressed',String(claro)); bTema.setAttribute('aria-label',claro?'Tema oscuro':'Tema claro');
+    bMov.setAttribute('aria-pressed',String(q)); bMov.setAttribute('aria-label',q?'Activar el movimiento':'Pausar el movimiento');
+  }
+
+  /* Consola que se escribe sola */
+  var consola=document.getElementById('consola');
+  var lineas=[
+    ['<span class="t-p">$</span> ','stats --cuenta <span class="t-c">@jpro_avellaneda</span> --dias <span class="t-n">30</span>'],
+    ['','<span class="t-s">› leyendo Instagram…</span>'],
+    ['','seguidores    <span class="t-n">1.550</span>'],
+    ['','vistas        <span class="t-n">41.416</span>'],
+    ['','mejor reel    <span class="t-n">2.627</span> vistas · <span class="t-n">1.337</span> cuentas'],
+    ['<span class="t-p">$</span> ','herramientas <span class="t-c">--edicion</span>'],
+    ['','premiere · after-effects · capcut · claude'],
+    ['<span class="t-p">$</span> ','']
+  ];
+  var CUR='<span class="cursor-t"></span>';
+  var completo=lineas.map(function(l){return l[0]+l[1];}).join('\n')+CUR;
+  var corriendo=false, hecha=false, timer=null;
+  function terminarConsola(){clearTimeout(timer);consola.innerHTML=completo;corriendo=false;hecha=true;}
+  function plano(s){var d=document.createElement('div');d.innerHTML=s;return d.textContent;}
+  function arrancarConsola(){
+    if(corriendo||hecha) return;
+    if(html.classList.contains('quieto')){terminarConsola();return;}
+    corriendo=true; var i=0, j=0, va='';
+    (function paso(){
+      if(i>=lineas.length){terminarConsola();return;}
+      var pre=lineas[i][0], cuerpo=lineas[i][1];
+      if(!pre){va+=cuerpo+'\n';i++;consola.innerHTML=va+CUR;timer=setTimeout(paso,150);return;}
+      var txt=plano(cuerpo);
+      if(j<=txt.length){consola.innerHTML=va+pre+txt.slice(0,j)+CUR;j++;timer=setTimeout(paso,34);}
+      else{va+=pre+cuerpo+'\n';i++;j=0;timer=setTimeout(paso,260);}
+    })();
+  }
+  consola.innerHTML='<span class="t-p">$</span> '+CUR;
+
+  /* Cursor propio: solo con mouse y con movimiento activo */
+  var cur=document.querySelector('.cur'), caja=cur.querySelector('.cur__caja'), punto=cur.querySelector('.cur__punto');
+  var fino=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var mx=-100,my=-100,cx=-100,cy=-100,raf=0,activo=false;
+  function mover(e){mx=e.clientX;my=e.clientY;punto.style.transform='translate('+mx+'px,'+my+'px)';}
+  function bucle(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;caja.style.left=cx+'px';caja.style.top=cy+'px';raf=requestAnimationFrame(bucle);}
+  function sobre(e){var t=e.target.closest&&e.target.closest('a,button,.tile');cur.classList.toggle('sobre',!!t);}
+  function baja(){cur.classList.add('apreta');} function sube(){cur.classList.remove('apreta');}
+  function prenderCursor(){
+    if(!fino||activo) return; activo=true; html.classList.add('con-cursor');
+    addEventListener('mousemove',mover); addEventListener('mouseover',sobre); addEventListener('mousedown',baja); addEventListener('mouseup',sube);
+    raf=requestAnimationFrame(bucle);
+  }
+  function apagarCursor(){
+    if(!activo) return; activo=false; html.classList.remove('con-cursor');
+    removeEventListener('mousemove',mover); removeEventListener('mouseover',sobre); removeEventListener('mousedown',baja); removeEventListener('mouseup',sube);
+    cancelAnimationFrame(raf);
+  }
+  if(!quieto) prenderCursor();
+
+  /* Botones de control */
+  pintarCtl();
+  bTema.addEventListener('click',function(){html.dataset.theme=html.dataset.theme==='claro'?'oscuro':'claro';guardar('mm-tema',html.dataset.theme);pintarCtl();});
+  bMov.addEventListener('click',function(){
+    var q=!html.classList.contains('quieto'); html.classList.toggle('quieto',q); html.classList.toggle('anim',!q);
+    guardar('mm-quieto',q?'1':'0');
+    if(q){terminarConsola();apagarCursor();document.querySelectorAll('[data-ve]').forEach(function(el){el.classList.add('visto');});}
+    else prenderCursor();
+    pintarCtl();
+  });
+
+  /* Aparición única de cada bloque */
+  var ves=document.querySelectorAll('[data-ve]');
+  if(quieto||!('IntersectionObserver' in window)) ves.forEach(function(el){el.classList.add('visto');});
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target);}});},{threshold:.12});
+    ves.forEach(function(el){io.observe(el);});
+  }
+
+  /* Menú: marca la sección que estás viendo */
+  var links=[].slice.call(document.querySelectorAll('.menu a'));
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting) return;var id='#'+e.target.id;
+      links.forEach(function(a){var on=a.getAttribute('href')===id;a.classList.toggle('activo',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});});},{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)io2.observe(s);});
+  }
+
+  /* Pantalla de entrada: botón, Enter, rueda o deslizar. Con un #ancla en el link se saltea. */
+  var entrada=document.getElementById('entrada'), abierta=true;
+  function entrar(){
+    if(!abierta) return; abierta=false;
+    entrada.classList.add('fuera'); entrada.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    setTimeout(function(){entrada.hidden=true;},html.classList.contains('quieto')?0:650);
+    arrancarConsola();
+    if(links[0]) links[0].focus({preventScroll:true});
+  }
+  if(location.hash.length>1){entrada.hidden=true;abierta=false;arrancarConsola();}
+  else{
+    document.body.style.overflow='hidden';
+    var bEntrar=document.getElementById('entrar');
+    bEntrar.focus({preventScroll:true});
+    bEntrar.addEventListener('click',entrar);
+    addEventListener('keydown',function(e){if(abierta&&(e.key==='Enter'||e.key==='Escape'||e.key==='ArrowDown'||e.key==='PageDown')){e.preventDefault();entrar();}});
+    addEventListener('wheel',function(e){if(abierta&&e.deltaY>10)entrar();},{passive:true});
+    var y0=null;
+    addEventListener('touchstart',function(e){y0=e.touches[0].clientY;},{passive:true});
+    addEventListener('touchmove',function(e){if(abierta&&y0!==null&&y0-e.touches[0].clientY>40)entrar();},{passive:true});
+  }
+})();
+</script>
 </body>
 </html>
