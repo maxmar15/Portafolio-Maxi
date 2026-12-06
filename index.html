@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio de Máximo Marsilli: redes de la Juventud PRO Avellaneda, reels y carruseles animados, motion graphics, el sitio jproavellaneda.com.ar e IA aplicada a la comunicación.">
 <meta property="og:title" content="Máximo Marsilli · Community Manager y editor de video">
 <meta property="og:description" content="Redes, reels, carruseles animados, motion graphics y web. Avellaneda, Buenos Aires.">
-<meta property="og:image" content="img/elecciones.jpg">
+<meta property="og:image" content="img/isla.jpg">
 <meta name="theme-color" content="#141417">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +140,8 @@ a.trabajo:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sombra
 .trabajo .barra{justify-content:space-between;border-color:var(--borde);color:var(--suave);letter-spacing:.05em;font-size:11.5px}
 .trabajo .barra svg{width:16px;height:16px}
 .trabajo .foto{aspect-ratio:4/5;overflow:hidden;background:#0E0E11}
+.trabajo--ancho{grid-column:1/-1}
+.trabajo--ancho .foto{aspect-ratio:16/9;max-height:520px}
 .trabajo .foto img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
 .trabajo:hover .foto img{transform:scale(1.03)}
 .trabajo__txt{padding:16px 16px 18px}
@@ -254,12 +256,12 @@ html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!importan
     </div>
     <div class="terminal" data-ve>
       <div class="barra"><i></i><i></i><i></i><b>maxi@avellaneda: ~/jpro</b></div>
-      <pre id="consola" aria-label="Números del Instagram de la JPRO Avellaneda en 30 días: 1.550 seguidores, 41.416 vistas y 2.627 vistas en el reel con más alcance"></pre>
+      <pre id="consola" aria-label="Números del Instagram de la JPRO Avellaneda en 30 días: 1.550 seguidores, 41.416 vistas y el doble de publicaciones con agentes de IA"></pre>
     </div>
     <div class="cifras">
       <div class="caja cifra" data-ve><b>1.550</b><span>seguidores en el Instagram de la JPRO Avellaneda</span></div>
       <div class="caja cifra" data-ve><b>41.416</b><span>vistas en 30 días, entre noviembre y diciembre de 2026</span></div>
-      <div class="caja cifra" data-ve><b>2.627</b><span>vistas del reel con más alcance de ese mes</span></div>
+      <div class="caja cifra" data-ve><b>×2</b><span>publicaciones desde que uso agentes de IA</span></div>
     </div>
   </section>
 
@@ -308,20 +310,10 @@ html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!importan
     <h2 id="t-trab">Video y motion graphics</h2>
     <p class="bajada">Guion, grabación, edición y animación. Los motion graphics los hago en After Effects y también en código, con IA.</p>
     <div class="trabajos">
-      <article class="trabajo" data-ve>
-        <div class="barra"><span>REEL · @maxi_marsilli</span></div>
-        <div class="foto"><img src="img/elecciones-graficos.jpg" width="720" height="1280" loading="lazy" alt="Reel sobre las elecciones de 1983 con el gráfico animado del resultado Alfonsín contra Luder"></div>
-        <div class="trabajo__txt"><h3>Elecciones de 1983</h3><p>Toma a cámara con títulos y gráficos animados que caen con cada palabra.</p></div>
-      </article>
-      <article class="trabajo" data-ve>
+      <article class="trabajo trabajo--ancho" data-ve>
         <div class="barra"><span>VIDEO · YouTube</span></div>
         <div class="foto"><img src="img/isla.jpg" width="1280" height="720" loading="lazy" alt="Mapa animado de la Antártida con la Isla Decepción marcada, febrero de 1953"></div>
         <div class="trabajo__txt"><h3>Isla Decepción, 1953</h3><p>Video horizontal con mapas que se trazan y fechas animadas.</p></div>
-      </article>
-      <article class="trabajo" data-ve>
-        <div class="barra"><span>EXPLICATIVO · 100 % animado</span></div>
-        <div class="foto"><img src="img/capitalismo.jpg" width="720" height="1280" loading="lazy" alt="Escena animada en bloques que explica la propiedad privada"></div>
-        <div class="trabajo__txt"><h3>Capitalismo en bloques</h3><p>Animado de punta a punta, con voz en off y subtítulos palabra a palabra.</p></div>
       </article>
     </div>
 
@@ -420,7 +412,7 @@ html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!importan
     ['','<span class="t-s">› leyendo Instagram…</span>'],
     ['','seguidores    <span class="t-n">1.550</span>'],
     ['','vistas        <span class="t-n">41.416</span>'],
-    ['','mejor reel    <span class="t-n">2.627</span> vistas · <span class="t-n">1.337</span> cuentas'],
+    ['','con agentes   <span class="t-n">×2</span> publicaciones'],
     ['<span class="t-p">$</span> ','herramientas <span class="t-c">--edicion</span>'],
     ['','premiere · after-effects · capcut · claude'],
     ['<span class="t-p">$</span> ','']
