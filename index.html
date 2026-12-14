@@ -164,6 +164,10 @@ a.trabajo:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sombra
 .linea .indice{display:block;margin-bottom:4px}
 .linea b{font:700 15px var(--mono);text-transform:uppercase}
 .linea p{margin:4px 0 0;color:var(--suave)}
+.linea li.con-logo{display:grid;grid-template-columns:minmax(0,1fr) 56px;column-gap:16px;align-items:start}
+.linea li.con-logo>:not(.logo){grid-column:1}
+.linea .logo{grid-column:2;grid-row:1/span 3;width:56px;height:56px;padding:5px;border-radius:12px;background:#fff;
+  border:2px solid var(--borde);object-fit:contain}
 
 /* 06 · Contacto */
 .contacto{padding:40px}
@@ -380,10 +384,11 @@ html.quieto *,html.quieto *::before,html.quieto *::after{animation:none!importan
     </ul>
     <h2 class="sub">Estudios y oratoria</h2>
     <ul class="linea" data-ve>
-      <li><span class="indice">En curso</span><b>Abogacía · Universidad de Buenos Aires</b><p>Curso el primer año de Abogacía en la UBA.</p></li>
+      <li class="con-logo"><img class="logo" src="img/logos/uba.svg" alt="Escudo de la Universidad de Buenos Aires" width="56" height="56" loading="lazy"><span class="indice">En curso</span><b>Abogacía · Universidad de Buenos Aires</b><p>Curso el primer año de Abogacía en la UBA.</p></li>
       <li><span class="indice">Octubre de 2024</span><b>Orador destacado · Modelo de Naciones Unidas</b><p>Certificado del Colegio Modelo John F. Kennedy.</p></li>
       <li><span class="indice">Agosto de 2024</span><b>AMBA Debate · Universidad del Salvador</b><p>Participación con la agrupación Conciencia Joven.</p></li>
-      <li><span class="indice">Completo</span><b>Secundario · Colegio Modelo John F. Kennedy</b><p>Inglés intermedio, oral y escrito.</p></li>
+      <li><span class="indice">Completo</span><b>Secundario · Colegio Modelo John F. Kennedy</b><p>Estudios secundarios completos.</p></li>
+      <li class="con-logo"><img class="logo" src="img/logos/bac.jpg" alt="Logo de The British American College" width="56" height="56" loading="lazy"><span class="indice">Marzo de 2020 a diciembre de 2023</span><b>Inglés · The British American College (BAC)</b><p>Nivel intermedio, oral y escrito.</p></li>
     </ul>
   </section>
 
